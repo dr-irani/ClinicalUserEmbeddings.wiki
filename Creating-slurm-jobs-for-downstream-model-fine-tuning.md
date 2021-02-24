@@ -1,4 +1,4 @@
-Objective: Execute slurm jobs for each dataset-task-seed combination.
+Objective: Execute slurm jobs for each dataset-task combination. Each slurm job has a loop that uses 100 randomly generated seeds (using a state `RANDOM=1`)
 
 Requirements:
 * Cloned repository (using forked repository for now, since changes haven't been tested yet)
@@ -28,3 +28,7 @@ Pregenerate embeddings:
 `cd HurtfulWords/bash_scripts && bash pregen_embs.sh`
 
 Execute slurm jobs for downstream task fine-tuning:
+1) Update sbatch and directory path information in finetune bash script: <br />
+`bash_scripts/finetune_on_target_random_seeds.sh`
+2) Run python script to generate slurm jobs: <br />
+`cd HurtfulWords/bash_scripts && python run_experiments_slurm.py`
